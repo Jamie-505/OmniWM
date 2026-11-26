@@ -38,13 +38,10 @@ final class WorkspaceBarIslandPanel {
         panel.collectionBehavior = fillsMenuBar
             ? [.canJoinAllSpaces, .stationary]
             : [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
-        let level = resolved.windowLevel.nsWindowLevel
         configuredLevel = if fillsMenuBar {
             NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
-        } else if WorkspaceBarGeometry.effectivePosition(for: monitor, resolved: resolved) == .overlappingMenuBar {
-            NSWindow.Level(rawValue: max(level.rawValue, NSWindow.Level.statusBar.rawValue + 1))
         } else {
-            level
+            resolved.windowLevel.nsWindowLevel
         }
         updateLevel()
     }
